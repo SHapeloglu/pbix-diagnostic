@@ -26,6 +26,7 @@
 
 ## Açık Görevler (Öncelik Sırası)
 
+- [ ] **README güncel değil** — BIZ-5 durumu eski: README "Devam Ediyor", TASKS.md "kod yazılacak" diyor ama 2026-10-05'te e-posta doğrulamalı kayıt kodu eklendi (`a128b39`, `app/api/auth.py`). Özelliği test edip durumunu iki dosyada da güncelle; README'ye kayıt/doğrulama akışını ekle. (`/root/ISLISTESI.md` Aktif #17)
 > **Not (Session 13):** Ürün ücretsiz feedback fazında. BIZ-6 ertelendi.
 > **Not (Session 14):** TabularEditor/Microsoft BPA kural setleri incelendi (bkz. learnings).
 > FEAT-13 ve FEAT-14 backlog'dan aktif geliştirmeye alındı.
@@ -41,6 +42,9 @@
 Diğer stratejik/düşük öncelikli maddeler → bkz. `backlog.md`
 
 ## Bilinen Sorunlar
+
+- [ ] 2026-10-24 🔴 Yorum ekleme sırasında bulunan bulgular (kodda `DİKKAT`/`TODO(kontrol)` ile işaretli): (1) `/reports/compare` rotası `/reports/{job_id}` rotasının arkasında kalıyor, erişilemez (sıra değiştirilmeli); (2) `app/core/config.py`: varsayılan `DATABASE_URL` içinde düz parola ve varsayılan `SECRET_KEY` git'te duruyor — `.env`'e taşı ve rotasyon yap; (3) `Tenant.api_key` ve e-posta doğrulama token'ları düz metin saklanıyor (hash'le); (4) `reports.py` Jinja `autoescape` kapalı — şablona kullanıcı metni basılırsa XSS; (5) CORS `allow_origins=*` ile `allow_credentials=True` birlikte; (6) `GMAIL_APP_PASSWORD` boşsa e-posta sessizce gitmiyor, SMTP timeout yok; (7) `cleanup.py` dosyaları DB commit'inden ÖNCE siliyor; parola minimum uzunluk kuralı yok.
+
 
 ÇÖZÜLDÜ (Session 12):
 - Skor Anomalisi: FEAT-11 float(nan).lower() → e4ca6b6

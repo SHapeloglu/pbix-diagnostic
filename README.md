@@ -1,5 +1,8 @@
 # pbix-diagnostic
 
+
+> **Durum notu (2026-10-25 denetimi):** Uç noktalar `app/api/` altındadır: `POST /jobs/upload`, `GET /jobs/{job_id}/status`, `GET /api/v1/results/{job_id}`, `GET /reports/{job_id}` (ve `/pdf`). Giriş noktası kökteki `main.py`'dir (`uvicorn main:app`); `app/main.py` ve `app/routes.py` yoktur. Canlıda servis **Docker** ile çalışır (`pbixdia-web` 127.0.0.1:8004, `pbixdia-worker`, `pbixdia-redis`; AutoSleep yalnız web'i yönetir); systemd birimleri pasiftir. `.env.example` içinde `EMAIL_FROM` ve `GMAIL_APP_PASSWORD` yoktur; `app/config.py` varsayılanları kullanılır.
+
 **Power BI PBIX Dosyası Analiz & Tanı Aracı**
 
 Microsoft Power BI `.pbix` dosyalarını analiz eden ve model kalitesi, DAX karmaşıklığı, görsel yoğunluğu ve dosya boyutu verimliliği üzerinde puanlama yapmış kapsamlı tanı raporları üreten çok kiracılı (multi-tenant) SaaS web uygulaması.
@@ -33,7 +36,7 @@ Power BI modelleri sistematik analiz olmadan karmaşık, bakımı zor ve kaynak 
 
 ✅ **Çok Kiracılı Mimari** — kiracı başına kotalar, plan yönetimi, Celery üzerinden izole iş kuyrukları
 
-✅ **REST API** — entegrasyon için basit `/upload` ve `/results/:job_id` endpoint'leri
+✅ **REST API** — entegrasyon için basit `/jobs/upload`, `/jobs/{job_id}/status` ve `/api/v1/results/{job_id}` endpoint'leri
 
 ✅ **Detaylı Raporlar** — DAX ölçü referansları, kolon istatistikleri, adlandırma kuralı ihlalleri, biçimlendirme tutarsızlıkları, hesaplama grubu tespiti içeren JSON tabanlı bulgular
 
@@ -88,32 +91,32 @@ alembic upgrade head
 
 # Hizmetleri başlat
 # Terminal 1: FastAPI sunucusu
-uvicorn app.main:app --host 0.0.0.0 --port 8000
+uvicorn main:app --host 0.0.0.0 --port 8000
 
 # Terminal 2: Celery worker'ı
-celery -A app.worker.tasks worker --loglevel=info
+celery -A app.worker.celery_app worker --loglevel=info
 \`\`\`
 
 ### Yerel Test
 
 \`\`\`bash
 # PBIX dosyasını yükle
-curl -F "file=@path/to/model.pbix" http://localhost:8000/upload
+curl -F "file=@path/to/model.pbix" http://localhost:8000/jobs/upload
 
 # Sonuçları kontrol et
-curl http://localhost:8000/results/{job_id}
+curl http://localhost:8000/api/v1/results/{job_id}
 \`\`\`
 
 ---
 
 ## API Referansı
 
-### \`POST /upload\`
+### \`POST /jobs/upload\`
 Analiz için PBIX dosyası yükle.
 
 **İstek:**
 \`\`\`bash
-curl -F "file=@model.pbix" https://pbixdia.powerbi.com.tr/upload
+curl -F "file=@model.pbix" https://pbixdia.powerbi.com.tr/jobs/upload
 \`\`\`
 
 **Yanıt:**
@@ -124,7 +127,7 @@ curl -F "file=@model.pbix" https://pbixdia.powerbi.com.tr/upload
 }
 \`\`\`
 
-### \`GET /results/{job_id}\`
+### \`GET /api/v1/results/{job_id}\`
 Analiz sonuçlarını al (JSON).
 
 **Yanıt:**
@@ -161,7 +164,7 @@ Analiz sonuçlarını al (JSON).
 │   ├── dax_analyzer.py    # Ölçü karmaşıklığı puanlaması
 │   └── visual_analyzer.py # Sayfa ve görsel sayımı
 ├── api/                   # FastAPI route'ları
-│   ├── routes.py          # /upload, /results endpoint'leri
+│   ├── routes.py          # (bu dosya yok; uç noktalar app/api/jobs.py, api_v1.py, reports.py içindedir)
 │   ├── auth.py            # /auth/register, /auth/login, /auth/me
 │   └── deps.py            # Bağımlılık enjeksiyonu (get_current_user)
 ├── worker/                # Celery async görevleri
