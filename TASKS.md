@@ -26,14 +26,13 @@
 
 ## Açık Görevler (Öncelik Sırası)
 
-- [ ] **README güncel değil** — BIZ-5 durumu eski: README "Devam Ediyor", TASKS.md "kod yazılacak" diyor ama 2026-10-05'te e-posta doğrulamalı kayıt kodu eklendi (`a128b39`, `app/api/auth.py`). Özelliği test edip durumunu iki dosyada da güncelle; README'ye kayıt/doğrulama akışını ekle. (`/root/ISLISTESI.md` Aktif #17)
 > **Not (Session 13):** Ürün ücretsiz feedback fazında. BIZ-6 ertelendi.
 > **Not (Session 14):** TabularEditor/Microsoft BPA kural setleri incelendi (bkz. learnings).
 > FEAT-13 ve FEAT-14 backlog'dan aktif geliştirmeye alındı.
 
 | # | Kategori | Görev | Öncelik | Durum |
 |---|----------|-------|---------|-------|
-| BIZ-5 | Business | User registration sistemi (email+şifre, zorunlu doğrulama) | 1 | Aktif — tasarım tamamlandı, kod yazılacak |
+| BIZ-5 | Business | User registration sistemi (email+şifre, zorunlu doğrulama) | 1 | Aktif — kod eklendi (`a128b39`, e-posta doğrulama), test bekliyor |
 | FEAT-14 | Analyzer | Import-mode referential integrity (gerçek FK/PK veri uyuşmazlığı) | 2 | Yeni — TabularEditor BPA'dan esinlenildi |
 | FEAT-13 | Analyzer | BPA-inspired kural motoru (~20 DAX/naming/format kontrolü) | 3 | Yeni — TabularEditor BPA'dan esinlenildi |
 | BIZ-7 | Business | Admin panel (tenant yönetimi) | 4 | Tasarımda |

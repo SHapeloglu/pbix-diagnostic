@@ -255,7 +255,7 @@ Nginx ters proxy + Let's Encrypt SSL (otomatik yenileme). Sertifika **2026-11-04
 
 | Öncelik | Görev | Durum |
 |---------|-------|-------|
-| 1 | **BIZ-5:** E-posta doğrulama ile kullanıcı kaydı | Devam Ediyor |
+| 1 | **BIZ-5:** E-posta doğrulama ile kullanıcı kaydı | Kod eklendi (`a128b39`), test bekliyor |
 | 2 | **BIZ-7:** Kiracı yönetimi için yönetim paneli | Planlı |
 | 3 | **BIZ-6:** Stripe ödeme entegrasyonu | Ertelendi (3–6 ay) |
 | — | **FEAT-12:** GitHub Actions / MCP sunucusu entegrasyonu | Backlog |
